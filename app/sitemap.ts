@@ -11,7 +11,7 @@ interface SitemapEntry {
 export default function sitemap(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     {
-      url: 'https://besscareers.com',
+      url: 'https://www.besscareers.com',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
@@ -27,7 +27,7 @@ export default function sitemap(): SitemapEntry[] {
       files.forEach(file => {
         const slug = file.replace('.mdx', '');
         entries.push({
-          url: `https://besscareers.com/${slug}`,
+          url: `https://www.besscareers.com/${slug}`,
           lastModified: new Date(),
           changeFrequency: 'monthly',
           priority: 0.8,

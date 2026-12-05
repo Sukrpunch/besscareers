@@ -3,6 +3,8 @@ import './globals.css';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.besscareers.com'),
+  alternates: { canonical: '/' },
   title: 'BESScareers — Battery Energy Storage Careers',
   description: 'Find BESS careers, master industry skills, and earn $100K–$200K+. Your guide to the future of energy storage.',
   openGraph: {

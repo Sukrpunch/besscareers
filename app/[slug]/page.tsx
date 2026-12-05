@@ -225,6 +225,7 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${metadata.title} | BESScareers`,
     description: metadata.description,
+    alternates: { canonical: `/${slug}` },
     openGraph: {
       title: metadata.title,
       description: metadata.description,
