@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { site, contentPath } from '../../lib/site';
 
 interface ArticleMetadata {
   title: string;
@@ -55,7 +56,7 @@ function markdownToHtml(markdown: string): string {
   html = html.replace(/\*(.*?)\*/g, '<em style="font-style: italic;">$1</em>');
   
   // Links
-  html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" style="color: #16a34a; text-decoration: underline; cursor: pointer;">$1</a>');
+  html = html.replace(/\[(.*?)\]\((.*?)\)/g, `<a href="$2" style="color: ${site.accent}; text-decoration: underline; cursor: pointer;">$1</a>`);
   
   // Lists (bullet points)
   html = html.replace(/^\- (.*?)$/gm, '<li style="margin-left: 1.5rem; margin-bottom: 0.5rem;">$1</li>');
@@ -86,7 +87,7 @@ interface PageProps {
 // Generate static params for all articles
 export async function generateStaticParams() {
   try {
-    const contentDir = path.join(process.cwd(), 'content');
+    const contentDir = contentPath();
     const files = fs.readdirSync(contentDir);
     
     return files
@@ -102,7 +103,7 @@ export async function generateStaticParams() {
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const contentDir = path.join(process.cwd(), 'content');
+  const contentDir = contentPath();
   const articlePath = path.join(contentDir, `${slug}.mdx`);
 
   if (!fs.existsSync(articlePath)) {
@@ -112,7 +113,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <p style={{ color: '#64748b', marginTop: '1rem' }}>
           The article <code style={{ fontFamily: 'monospace', backgroundColor: '#f1f5f9', padding: '0.25rem 0.5rem' }}>{slug}</code> does not exist.
         </p>
-        <a href="/" style={{ color: '#16a34a', textDecoration: 'underline', marginTop: '1rem', display: 'inline-block' }}>
+        <a href="/" style={{ color: site.accent, textDecoration: 'underline', marginTop: '1rem', display: 'inline-block' }}>
           ← Back to Home
         </a>
       </div>
@@ -127,7 +128,7 @@ export default async function ArticlePage({ params }: PageProps) {
       {/* Article Header */}
       <div style={{ backgroundColor: '#f8fafc', padding: '60px 20px', borderBottom: '1px solid #e2e8f0' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <p style={{ color: '#16a34a', fontWeight: 'bold', marginBottom: '12px', fontSize: '14px' }}>
+          <p style={{ color: site.accent, fontWeight: 'bold', marginBottom: '12px', fontSize: '14px' }}>
             {metadata.role}
           </p>
           <h1 style={{ fontSize: '3rem', fontWeight: 'bold', marginBottom: '16px', color: '#0f172a', lineHeight: '1.2' }}>
@@ -139,7 +140,7 @@ export default async function ArticlePage({ params }: PageProps) {
           <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
             <div>
               <p style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>Salary Range</p>
-              <p style={{ fontSize: '24px', fontWeight: 'bold', color: '#16a34a' }}>{metadata.salary}</p>
+              <p style={{ fontSize: '24px', fontWeight: 'bold', color: site.accent }}>{metadata.salary}</p>
             </div>
             <div>
               <p style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>Role</p>
@@ -162,22 +163,22 @@ export default async function ArticlePage({ params }: PageProps) {
       </div>
 
       {/* CTA Section */}
-      <div style={{ backgroundColor: '#16a34a', color: 'white', padding: '60px 20px', marginTop: '80px' }}>
+      <div style={{ backgroundColor: site.accent, color: 'white', padding: '60px 20px', marginTop: '80px' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '16px' }}>
             Ready to Start Your {metadata.role} Career?
           </h2>
-          <p style={{ fontSize: '18px', color: '#dcfce7', marginBottom: '32px' }}>
-            Explore {metadata.role} roles on BESSjobs and join the energy storage revolution.
+          <p style={{ fontSize: '18px', color: site.accentSoft, marginBottom: '32px' }}>
+            {site.articleCtaSub(metadata.role)}
           </p>
           <a
-            href="https://www.bessjobs.com"
+            href={site.board.url}
             target="_blank"
             rel="noopener noreferrer"
             style={{
               display: 'inline-block',
               backgroundColor: 'white',
-              color: '#16a34a',
+              color: site.accent,
               fontWeight: 'bold',
               padding: '16px 32px',
               borderRadius: '8px',
@@ -185,7 +186,7 @@ export default async function ArticlePage({ params }: PageProps) {
               fontSize: '16px',
             }}
           >
-            Find Jobs on BESSjobs →
+            Find Jobs on {site.board.name} →
           </a>
         </div>
       </div>
@@ -195,7 +196,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <a
           href="/"
           style={{
-            color: '#16a34a',
+            color: site.accent,
             textDecoration: 'underline',
             fontSize: '16px',
           }}
@@ -210,7 +211,7 @@ export default async function ArticlePage({ params }: PageProps) {
 // Generate metadata for each article
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const contentDir = path.join(process.cwd(), 'content');
+  const contentDir = contentPath();
   const articlePath = path.join(contentDir, `${slug}.mdx`);
 
   if (!fs.existsSync(articlePath)) {
@@ -223,7 +224,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { metadata } = parseMDX(articlePath);
 
   return {
-    title: `${metadata.title} | BESScareers`,
+    title: `${metadata.title} | ${site.name}`,
     description: metadata.description,
     alternates: { canonical: `/${slug}` },
     openGraph: {

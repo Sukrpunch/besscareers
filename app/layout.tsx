@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { GoogleAnalytics } from './components/GoogleAnalytics';
+import { site, baseUrl } from '../lib/site';
+
+const siteTitle = `${site.name} — ${site.industryLong} Careers`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.besscareers.com'),
+  metadataBase: new URL(baseUrl),
   alternates: { canonical: '/' },
-  title: 'BESScareers — Battery Energy Storage Careers',
-  description: 'Find BESS careers, master industry skills, and earn $100K–$200K+. Your guide to the future of energy storage.',
+  title: siteTitle,
+  description: site.metaDescription,
   openGraph: {
-    title: 'BESScareers — Battery Energy Storage Careers',
-    description: 'Find BESS careers, master industry skills, and earn $100K–$200K+. Your guide to the future of energy storage.',
+    title: siteTitle,
+    description: site.metaDescription,
     type: 'website',
   },
 };
@@ -20,9 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Find BESS careers, master industry skills, and earn $100K–$200K+. Your guide to the future of energy storage." />
-        <meta property="og:title" content="BESScareers — Battery Energy Storage Careers" />
-        <meta property="og:description" content="Find BESS careers, master industry skills, and earn $100K–$200K+. Your guide to the future of energy storage." />
+        <meta name="description" content={site.metaDescription} />
+        <meta property="og:title" content={siteTitle} />
+        <meta property="og:description" content={site.metaDescription} />
         <meta property="og:type" content="website" />
       </head>
       <body style={{ margin: 0, padding: 0, fontFamily: 'system-ui, -apple-system, sans-serif', backgroundColor: 'white', color: '#1e293b' }}>
@@ -32,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div style={{ maxWidth: '1200px', margin: '0 auto', paddingLeft: '20px', paddingRight: '20px', paddingTop: '16px', paddingBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <a href="/" style={{ fontSize: '24px', fontWeight: 'bold', textDecoration: 'none', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ 
-                backgroundColor: '#16a34a', 
+                backgroundColor: site.accent, 
                 width: '40px', 
                 height: '40px', 
                 borderRadius: '8px', 
@@ -44,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 ⚡
               </div>
               <div>
-                <span style={{ color: '#0f172a' }}>BESS</span><span style={{ color: '#16a34a' }}>careers</span>
+                <span style={{ color: '#0f172a' }}>{site.brandA}</span><span style={{ color: site.accent }}>{site.brandB}</span>
               </div>
             </a>
             <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
@@ -72,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
                   <div style={{ 
-                    backgroundColor: '#16a34a', 
+                    backgroundColor: site.accent, 
                     width: '36px', 
                     height: '36px', 
                     borderRadius: '6px', 
@@ -84,11 +87,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     ⚡
                   </div>
                   <p style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, color: '#0f172a' }}>
-                    <span style={{ color: '#0f172a' }}>BESS</span><span style={{ color: '#16a34a' }}>careers</span>
+                    <span style={{ color: '#0f172a' }}>{site.brandA}</span><span style={{ color: site.accent }}>{site.brandB}</span>
                   </p>
                 </div>
                 <p style={{ color: '#64748b', lineHeight: '1.6', fontSize: '14px' }}>
-                  Career guides and salary benchmarks for Battery Energy Storage professionals.
+                  {site.footerBlurb}
                 </p>
               </div>
 
@@ -118,15 +121,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </h4>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                   <li style={{ marginBottom: '8px' }}>
-                    <a href="https://www.bessjobs.com" style={{ color: '#64748b', textDecoration: 'none', fontSize: '14px' }} target="_blank" rel="noopener noreferrer">
-                      BESSjobs Job Board
+                    <a href={site.board.url} style={{ color: '#64748b', textDecoration: 'none', fontSize: '14px' }} target="_blank" rel="noopener noreferrer">
+                      {site.board.name} Job Board
                     </a>
                   </li>
+                  {site.board.companiesUrl && (
                   <li style={{ marginBottom: '8px' }}>
-                    <a href="https://www.bessjobs.com/companies" style={{ color: '#64748b', textDecoration: 'none', fontSize: '14px' }} target="_blank" rel="noopener noreferrer">
+
+                    <a href={site.board.companiesUrl} style={{ color: '#64748b', textDecoration: 'none', fontSize: '14px' }} target="_blank" rel="noopener noreferrer">
                       Featured Companies
                     </a>
                   </li>
+                  )}
                 </ul>
               </div>
             </div>
@@ -135,7 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '32px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
                 <p style={{ color: '#64748b', fontSize: '14px', margin: 0 }}>
-                  © 2026 BESScareers. Part of the BESS ecosystem.
+                  © 2026 {site.name}. {site.ecosystem}
                 </p>
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
                   <a href="/privacy" style={{ color: '#64748b', textDecoration: 'none', fontSize: '12px' }}>

@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { site } from '../../lib/site';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -40,11 +41,11 @@ export default function Contact() {
 
         <div style={{ color: '#475569', lineHeight: '1.8', fontSize: '16px' }}>
           <p style={{ marginBottom: '32px' }}>
-            Have questions about BESScareers? Fill out the form below and we'll get back to you within 24 hours.
+            Have questions about {site.name}? Fill out the form below and we'll get back to you within 24 hours.
           </p>
 
           {submitted && (
-            <div style={{ backgroundColor: '#dcfce7', border: '1px solid #86efac', padding: '16px', borderRadius: '8px', marginBottom: '32px', color: '#166534' }}>
+            <div style={{ backgroundColor: site.accentSoft, border: `1px solid ${site.accentBorder}`, padding: '16px', borderRadius: '8px', marginBottom: '32px', color: site.accentDark }}>
               ✓ Thank you! We've received your message and will respond within 24 hours.
             </div>
           )}
@@ -121,7 +122,7 @@ export default function Contact() {
               type="submit"
               disabled={loading}
               style={{
-                backgroundColor: '#16a34a',
+                backgroundColor: site.accent,
                 color: 'white',
                 fontWeight: 'bold',
                 padding: '12px 24px',
@@ -140,10 +141,10 @@ export default function Contact() {
             <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '16px' }}>For Job Postings & Recruiting</h2>
             <p style={{ marginBottom: '16px' }}>
               Visit{' '}
-              <a href="https://www.bessjobs.com" target="_blank" rel="noopener noreferrer" style={{ color: '#16a34a', textDecoration: 'underline', fontWeight: 'bold' }}>
-                BESSjobs.com
+              <a href={site.board.url} target="_blank" rel="noopener noreferrer" style={{ color: site.accent, textDecoration: 'underline', fontWeight: 'bold' }}>
+                {site.board.name}.com
               </a>
-              {' '}to post jobs or find BESS Professionals.
+              {' '}to post jobs or find {site.industryShort} {site.audienceNoun}.
             </p>
           </div>
         </div>

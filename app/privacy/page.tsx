@@ -1,6 +1,8 @@
+import { site } from '../../lib/site';
+
 export const metadata = {
-  title: 'Privacy Policy - BESScareers',
-  description: 'Privacy policy for BESScareers',
+  title: `Privacy Policy - ${site.name}`,
+  description: `Privacy policy for ${site.name}`,
 };
 
 export default function Privacy() {
@@ -16,7 +18,7 @@ export default function Privacy() {
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>1. Information We Collect</h2>
           <p style={{ marginBottom: '16px' }}>
-            BESScareers collects information you voluntarily provide, such as:
+            {site.name} collects information you voluntarily provide, such as:
           </p>
           <ul style={{ marginLeft: '24px', marginBottom: '24px' }}>
             <li>Email address (when you subscribe to updates)</li>
@@ -41,13 +43,13 @@ export default function Privacy() {
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>4. Third-Party Links</h2>
           <p style={{ marginBottom: '24px' }}>
-            BESScareers contains links to external sites (such as BESSjobs.com). We are not responsible for the privacy practices of these third-party sites.
+            {site.name} contains links to external sites (such as {site.board.name}.com). We are not responsible for the privacy practices of these third-party sites.
           </p>
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>5. Contact Us</h2>
           <p style={{ marginBottom: '24px' }}>
             If you have questions about this privacy policy, please use our{' '}
-            <a href="/contact" style={{ color: '#16a34a', textDecoration: 'underline' }}>
+            <a href="/contact" style={{ color: site.accent, textDecoration: 'underline' }}>
               contact form
             </a>
             {' '}to get in touch.

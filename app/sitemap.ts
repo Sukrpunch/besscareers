@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { baseUrl, contentPath } from '../lib/site';
 
 interface SitemapEntry {
   url: string;
@@ -11,7 +12,7 @@ interface SitemapEntry {
 export default function sitemap(): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     {
-      url: 'https://www.besscareers.com',
+      url: baseUrl,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
@@ -20,14 +21,14 @@ export default function sitemap(): SitemapEntry[] {
 
   // Add all article URLs
   try {
-    const contentDir = path.join(process.cwd(), 'content');
+    const contentDir = contentPath();
     if (fs.existsSync(contentDir)) {
       const files = fs.readdirSync(contentDir).filter(f => f.endsWith('.mdx'));
       
       files.forEach(file => {
         const slug = file.replace('.mdx', '');
         entries.push({
-          url: `https://www.besscareers.com/${slug}`,
+          url: `${baseUrl}/${slug}`,
           lastModified: new Date(),
           changeFrequency: 'monthly',
           priority: 0.8,

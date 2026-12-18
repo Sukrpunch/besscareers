@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { site, contentPath } from '../lib/site';
 
 interface Article {
   slug: string;
@@ -31,7 +32,7 @@ function parseMDX(filePath: string): { title: string; description: string; salar
 
 function getArticles(): Article[] {
   try {
-    const contentDir = path.join(process.cwd(), 'content');
+    const contentDir = contentPath();
     if (!fs.existsSync(contentDir)) {
       return [];
     }
@@ -62,19 +63,19 @@ export default function Home() {
       <section style={{ background: 'linear-gradient(to bottom right, #1e293b, #0f172a)', color: 'white', padding: '80px 20px', minHeight: '500px', display: 'flex', alignItems: 'center' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center', width: '100%' }}>
           <h1 style={{ fontSize: 'clamp(2.5rem, 8vw, 56px)', fontWeight: 'bold', marginBottom: '24px', lineHeight: '1.2' }}>
-            Master BESS. <br />
-            <span style={{ color: '#4ade80' }}>Build Your Future.</span>
+            {site.hero.line1} <br />
+            <span style={{ color: site.accentLight }}>{site.hero.line2}</span>
           </h1>
 
           <p style={{ fontSize: 'clamp(1rem, 4vw, 20px)', color: '#cbd5e1', marginBottom: '32px', maxWidth: '800px', margin: '0 auto 32px' }}>
-            Deep career guides for Battery Energy Storage Professionals. Learn the skills that command $100K–$200K+.
+            {site.hero.sub}
           </p>
 
           <a
             href="#articles"
             style={{
               display: 'inline-block',
-              backgroundColor: '#16a34a',
+              backgroundColor: site.accent,
               color: 'white',
               fontWeight: 'bold',
               padding: '16px 32px',
@@ -93,23 +94,23 @@ export default function Home() {
       <section style={{ padding: '80px 20px', backgroundColor: '#f8fafc' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '32px' }}>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: '#16a34a', marginBottom: '8px' }}>
-              $150K+
+            <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: site.accent, marginBottom: '8px' }}>
+              {site.stats[0].value}
             </div>
             <p style={{ color: '#64748b', fontSize: 'clamp(0.9rem, 3vw, 1rem)' }}>
-              Average salary for specialized BESS roles
+              {site.stats[0].label}
             </p>
           </div>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: '#16a34a', marginBottom: '8px' }}>
-              40%+ CAGR
+            <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: site.accent, marginBottom: '8px' }}>
+              {site.stats[1].value}
             </div>
             <p style={{ color: '#64748b', fontSize: 'clamp(0.9rem, 3vw, 1rem)' }}>
-              BESS market growth through 2030
+              {site.stats[1].label}
             </p>
           </div>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: '#16a34a', marginBottom: '8px' }}>
+            <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: site.accent, marginBottom: '8px' }}>
               {articles.length}+ Guides
             </div>
             <p style={{ color: '#64748b', fontSize: 'clamp(0.9rem, 3vw, 1rem)' }}>
@@ -144,7 +145,7 @@ export default function Home() {
                 }}
               >
                 <div style={{ marginBottom: '16px' }}>
-                  <p style={{ color: '#16a34a', fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', marginBottom: '8px' }}>
+                  <p style={{ color: site.accent, fontWeight: 'bold', fontSize: '12px', textTransform: 'uppercase', marginBottom: '8px' }}>
                     {article.role}
                   </p>
                   <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#0f172a', marginBottom: '12px', lineHeight: '1.4' }}>
@@ -159,12 +160,12 @@ export default function Home() {
                   <p style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>
                     Salary Range
                   </p>
-                  <p style={{ fontSize: '18px', fontWeight: 'bold', color: '#16a34a' }}>
+                  <p style={{ fontSize: '18px', fontWeight: 'bold', color: site.accent }}>
                     {article.salary}
                   </p>
                 </div>
 
-                <div style={{ marginTop: '20px', color: '#16a34a', fontWeight: '500', fontSize: '14px' }}>
+                <div style={{ marginTop: '20px', color: site.accent, fontWeight: '500', fontSize: '14px' }}>
                   Read Guide →
                 </div>
               </a>
@@ -178,22 +179,22 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section style={{ backgroundColor: '#16a34a', color: 'white', padding: '64px 20px', marginTop: '80px' }}>
+      <section style={{ backgroundColor: site.accent, color: 'white', padding: '64px 20px', marginTop: '80px' }}>
         <div style={{ maxWidth: '768px', margin: '0 auto', textAlign: 'center' }}>
           <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 32px)', fontWeight: 'bold', marginBottom: '16px' }}>
-            Ready to Build Your BESS Career?
+            {site.ctaHeading}
           </h2>
-          <p style={{ fontSize: 'clamp(1rem, 3vw, 18px)', color: '#dcfce7', marginBottom: '32px' }}>
-            Master the skills that command premium salaries in energy storage.
+          <p style={{ fontSize: 'clamp(1rem, 3vw, 18px)', color: site.accentSoft, marginBottom: '32px' }}>
+            {site.ctaSub}
           </p>
           <a
-            href="https://www.bessjobs.com"
+            href={site.board.url}
             target="_blank"
             rel="noopener noreferrer"
             style={{
               display: 'inline-block',
               backgroundColor: 'white',
-              color: '#16a34a',
+              color: site.accent,
               fontWeight: 'bold',
               padding: '16px 32px',
               borderRadius: '8px',
@@ -202,7 +203,7 @@ export default function Home() {
               cursor: 'pointer',
             }}
           >
-            Browse Jobs on BESSjobs →
+            Browse Jobs on {site.board.name} →
           </a>
         </div>
       </section>

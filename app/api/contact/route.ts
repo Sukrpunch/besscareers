@@ -1,10 +1,12 @@
+import { site } from '../../../lib/site';
+
 export async function POST(request: Request) {
   try {
     const { name, email, message, website } = await request.json();
 
     // Honeypot check — reject if bot filled the hidden field
     if (website && website.trim() !== '') {
-      console.log('🚨 Bot detected via honeypot field on BESScareers contact form');
+      console.log(`🚨 Bot detected via honeypot field on ${site.name} contact form`);
       return Response.json({ error: 'Invalid submission' }, { status: 400 });
     }
 
@@ -33,7 +35,7 @@ export async function POST(request: Request) {
     const recentSubmissions = timestamps.filter(t => t > oneHourAgo);
 
     if (recentSubmissions.length >= 5) {
-      console.log(`🚫 Rate limit exceeded for IP ${ip} on BESScareers contact form`);
+      console.log(`🚫 Rate limit exceeded for IP ${ip} on ${site.name} contact form`);
       return Response.json(
         { error: 'Too many submissions. Please try again in an hour.' },
         { status: 429 }
@@ -51,7 +53,7 @@ export async function POST(request: Request) {
       email,
       message,
       timestamp: new Date().toISOString(),
-      sendTo: 'hello@besscareers.com',
+      sendTo: site.contactEmail,
     });
 
     return Response.json(
