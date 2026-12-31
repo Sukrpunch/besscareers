@@ -8,9 +8,10 @@ interface Article {
   description: string;
   salary: string;
   role: string;
+  salaryLabel?: string;
 }
 
-function parseMDX(filePath: string): { title: string; description: string; salary: string; role: string; slug: string } {
+function parseMDX(filePath: string): { title: string; description: string; salary: string; salaryLabel?: string; role: string; slug: string } {
   const fileContent = fs.readFileSync(filePath, 'utf-8');
   const frontmatterMatch = fileContent.match(/^---\n([\s\S]*?)\n---/);
 
@@ -46,6 +47,7 @@ function getArticles(): Article[] {
         description: metadata.description || '',
         salary: metadata.salary || '',
         role: metadata.role || '',
+        salaryLabel: metadata.salaryLabel,
       };
     }).sort((a, b) => a.title.localeCompare(b.title));
   } catch (error) {
@@ -111,7 +113,7 @@ export default function Home() {
           </div>
           <div style={{ textAlign: 'center' }}>
             <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: site.accent, marginBottom: '8px' }}>
-              {articles.length > 0 ? `${articles.length}+ Guides` : 'Guides'}
+              {articles.length > 0 ? `${articles.length}${site.id === 'bess' ? '+' : ''} Guides` : 'Guides'}
             </div>
             <p style={{ color: '#64748b', fontSize: 'clamp(0.9rem, 3vw, 1rem)' }}>
               {articles.length > 0 ? 'Skill-to-salary career paths' : 'Skill-to-salary career paths, coming soon'}
@@ -158,7 +160,7 @@ export default function Home() {
 
                 <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '16px' }}>
                   <p style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>
-                    Salary Range
+                    {article.salaryLabel || 'Salary Range'}
                   </p>
                   <p style={{ fontSize: '18px', fontWeight: 'bold', color: site.accent }}>
                     {article.salary}

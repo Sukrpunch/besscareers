@@ -33,10 +33,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Legacy duplicates; per-page metadata covers these on newer sites */}
+        {site.id === 'bess' && (
+        <>
         <meta name="description" content={site.metaDescription} />
         <meta property="og:title" content={siteTitle} />
         <meta property="og:description" content={site.metaDescription} />
         <meta property="og:type" content="website" />
+        </>
+        )}
       </head>
       <body style={{ margin: 0, padding: 0, fontFamily: 'system-ui, -apple-system, sans-serif', backgroundColor: 'white', color: '#1e293b' }}>
         <GoogleAnalytics />

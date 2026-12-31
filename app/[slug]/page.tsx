@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { marked } from 'marked';
 import { site, contentPath } from '../../lib/site';
 
 interface ArticleMetadata {
@@ -8,6 +9,7 @@ interface ArticleMetadata {
   salary: string;
   role: string;
   slug: string;
+  salaryLabel?: string;
 }
 
 interface ArticleData {
@@ -38,6 +40,14 @@ function parseMDX(filePath: string): ArticleData {
   });
 
   return { metadata, content };
+}
+
+// Real markdown parser (tables, lists) for sites other than the original BESS guides.
+// Styling lives in globals.css under .guide-body; wide tables scroll on small screens.
+function renderGuide(markdown: string): string {
+  return (marked.parse(markdown, { async: false, gfm: true }) as string)
+    .replace(/<table>/g, '<div class="table-wrap"><table>')
+    .replace(/<\/table>/g, '</table></div>');
 }
 
 // Convert markdown to simple HTML (inline styling)
@@ -121,7 +131,8 @@ export default async function ArticlePage({ params }: PageProps) {
   }
 
   const { metadata, content } = parseMDX(articlePath);
-  const htmlContent = markdownToHtml(content);
+  const isGuide = site.id !== 'bess';
+  const htmlContent = isGuide ? renderGuide(content) : markdownToHtml(content);
 
   return (
     <article style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
@@ -131,7 +142,7 @@ export default async function ArticlePage({ params }: PageProps) {
           <p style={{ color: site.accent, fontWeight: 'bold', marginBottom: '12px', fontSize: '14px' }}>
             {metadata.role}
           </p>
-          <h1 style={{ fontSize: '3rem', fontWeight: 'bold', marginBottom: '16px', color: '#0f172a', lineHeight: '1.2' }}>
+          <h1 style={{ fontSize: isGuide ? 'clamp(2rem, 7vw, 3rem)' : '3rem', fontWeight: 'bold', marginBottom: '16px', color: '#0f172a', lineHeight: '1.2' }}>
             {metadata.title}
           </h1>
           <p style={{ fontSize: '18px', color: '#64748b', marginBottom: '24px' }}>
@@ -139,7 +150,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </p>
           <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
             <div>
-              <p style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>Salary Range</p>
+              <p style={{ fontSize: '12px', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>{metadata.salaryLabel || 'Salary Range'}</p>
               <p style={{ fontSize: '24px', fontWeight: 'bold', color: site.accent }}>{metadata.salary}</p>
             </div>
             <div>
@@ -153,6 +164,7 @@ export default async function ArticlePage({ params }: PageProps) {
       {/* Article Content */}
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '60px 20px' }}>
         <div
+          className={isGuide ? 'guide-body' : undefined}
           dangerouslySetInnerHTML={{ __html: htmlContent }}
           style={{
             lineHeight: '1.8',
