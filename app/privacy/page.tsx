@@ -48,11 +48,17 @@ export default function Privacy() {
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>5. Contact Us</h2>
           <p style={{ marginBottom: '24px' }}>
+            {site.contactLive ? (
+            <>
             If you have questions about this privacy policy, please use our{' '}
             <a href="/contact" style={{ color: site.accent, textDecoration: 'underline' }}>
               contact form
             </a>
             {' '}to get in touch.
+            </>
+            ) : (
+            'A contact option for questions about this privacy policy is coming soon.'
+            )}
           </p>
         </div>
       </section>
