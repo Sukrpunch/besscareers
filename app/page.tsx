@@ -85,7 +85,7 @@ export default function Home() {
               cursor: 'pointer',
             }}
           >
-            Explore Career Guides ↓
+            {articles.length > 0 ? 'Explore Career Guides ↓' : 'Career Guides Coming Soon ↓'}
           </a>
         </div>
       </section>
@@ -111,10 +111,10 @@ export default function Home() {
           </div>
           <div style={{ textAlign: 'center' }}>
             <div style={{ fontSize: 'clamp(2rem, 6vw, 48px)', fontWeight: 'bold', color: site.accent, marginBottom: '8px' }}>
-              {articles.length}+ Guides
+              {articles.length > 0 ? `${articles.length}+ Guides` : 'Guides'}
             </div>
             <p style={{ color: '#64748b', fontSize: 'clamp(0.9rem, 3vw, 1rem)' }}>
-              Skill-to-salary career paths
+              {articles.length > 0 ? 'Skill-to-salary career paths' : 'Skill-to-salary career paths, coming soon'}
             </p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function Home() {
             ))
           ) : (
             <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#94a3b8', fontSize: '16px' }}>
-              No articles found
+              {site.industryShort} career guides are being written. Check back soon.
             </p>
           )}
         </div>
@@ -187,6 +187,7 @@ export default function Home() {
           <p style={{ fontSize: 'clamp(1rem, 3vw, 18px)', color: site.accentSoft, marginBottom: '32px' }}>
             {site.ctaSub}
           </p>
+          {site.boardLive ? (
           <a
             href={site.board.url}
             target="_blank"
@@ -205,6 +206,9 @@ export default function Home() {
           >
             Browse Jobs on {site.board.name} →
           </a>
+          ) : (
+          <p style={{ fontWeight: 'bold', fontSize: '18px' }}>{site.board.name} job board coming soon</p>
+          )}
         </div>
       </section>
     </div>

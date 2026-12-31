@@ -7,7 +7,11 @@ export interface SiteConfig {
   name: string;            // "BESScareers"
   brandA: string;          // "BESS"
   brandB: string;          // "careers"
-  icon: string;
+  icon: string;            // emoji/glyph used when there is no logo image
+  logo?: string;           // square mark in /public; replaces the icon tile
+  favicon?: string;
+  appleIcon?: string;
+  boardLive: boolean;      // false = the job board shows as "coming soon"
   host: string;            // canonical host, no protocol
   contactEmail: string;
   contentDir: string;      // relative to project root
@@ -37,6 +41,7 @@ const bess: SiteConfig = {
   brandA: 'BESS',
   brandB: 'careers',
   icon: '⚡',
+  boardLive: true,
   host: 'www.besscareers.com',
   contactEmail: 'hello@besscareers.com',
   contentDir: 'content',
@@ -76,6 +81,10 @@ const ccus: SiteConfig = {
   brandA: 'CCUS',
   brandB: 'careers',
   icon: '🌍',
+  logo: '/brand/ccus/icon-192.png',
+  favicon: '/brand/ccus/icon-32.png',
+  appleIcon: '/brand/ccus/apple-touch-icon.png',
+  boardLive: false,
   host: 'www.ccuscareers.com',
   contactEmail: 'hello@ccuscareers.com',
   contentDir: 'sites/ccus/content',
@@ -95,10 +104,10 @@ const ccus: SiteConfig = {
     line2: 'Build Your Future.',
     sub: 'Deep career guides for Carbon Capture, Utilization & Storage professionals.',
   },
-  // Sourced from ccus-research/SUMMARY.md (45Q + IIJA). Salary stat added once Shep supplies benchmarks.
+  // 45Q rates for qualifying projects. Salary stat added once Shep supplies benchmarks.
   stats: [
-    { value: '$85/t', label: '45Q credit per tonne of CO₂ permanently sequestered' },
-    { value: '~$12B', label: 'DOE CCUS funding in the 2021 infrastructure law' },
+    { value: '$85/t', label: '45Q tax credit per tonne of CO₂ captured and stored, for qualifying projects' },
+    { value: '$180/t', label: '45Q tax credit per tonne for qualifying direct air capture with storage' },
   ],
   ctaHeading: 'Ready to Build Your CCUS Career?',
   ctaSub: 'Find the roles driving carbon capture and storage.',

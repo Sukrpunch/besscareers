@@ -169,8 +169,9 @@ export default async function ArticlePage({ params }: PageProps) {
             Ready to Start Your {metadata.role} Career?
           </h2>
           <p style={{ fontSize: '18px', color: site.accentSoft, marginBottom: '32px' }}>
-            {site.articleCtaSub(metadata.role)}
+            {site.boardLive ? site.articleCtaSub(metadata.role) : `The ${site.board.name} job board is coming soon.`}
           </p>
+          {site.boardLive && (
           <a
             href={site.board.url}
             target="_blank"
@@ -188,6 +189,7 @@ export default async function ArticlePage({ params }: PageProps) {
           >
             Find Jobs on {site.board.name} →
           </a>
+          )}
         </div>
       </div>
 

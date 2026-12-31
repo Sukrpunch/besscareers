@@ -10,12 +10,22 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   title: siteTitle,
   description: site.metaDescription,
+  ...(site.favicon ? { icons: { icon: site.favicon, apple: site.appleIcon } } : {}),
   openGraph: {
     title: siteTitle,
     description: site.metaDescription,
     type: 'website',
   },
 };
+
+function BrandMark({ size, radius, fontSize }: { size: number; radius: string; fontSize: string }) {
+  if (site.logo) return <img src={site.logo} alt="" width={size} height={size} />;
+  return (
+    <div style={{ backgroundColor: site.accent, width: size, height: size, borderRadius: radius, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize }}>
+      {site.icon}
+    </div>
+  );
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,18 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <nav style={{ borderBottom: '1px solid #e2e8f0', backgroundColor: 'white', position: 'sticky', top: 0, zIndex: 100 }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', paddingLeft: '20px', paddingRight: '20px', paddingTop: '16px', paddingBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <a href="/" style={{ fontSize: '24px', fontWeight: 'bold', textDecoration: 'none', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ 
-                backgroundColor: site.accent, 
-                width: '40px', 
-                height: '40px', 
-                borderRadius: '8px', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                fontSize: '24px'
-              }}>
-                ⚡
-              </div>
+              <BrandMark size={40} radius="8px" fontSize="24px" />
               <div>
                 <span style={{ color: '#0f172a' }}>{site.brandA}</span><span style={{ color: site.accent }}>{site.brandB}</span>
               </div>
@@ -74,18 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {/* Brand Section */}
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <div style={{ 
-                    backgroundColor: site.accent, 
-                    width: '36px', 
-                    height: '36px', 
-                    borderRadius: '6px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    fontSize: '20px'
-                  }}>
-                    ⚡
-                  </div>
+                  <BrandMark size={36} radius="6px" fontSize="20px" />
                   <p style={{ fontSize: '18px', fontWeight: 'bold', margin: 0, color: '#0f172a' }}>
                     <span style={{ color: '#0f172a' }}>{site.brandA}</span><span style={{ color: site.accent }}>{site.brandB}</span>
                   </p>
@@ -121,9 +109,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </h4>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                   <li style={{ marginBottom: '8px' }}>
+                    {site.boardLive ? (
                     <a href={site.board.url} style={{ color: '#64748b', textDecoration: 'none', fontSize: '14px' }} target="_blank" rel="noopener noreferrer">
                       {site.board.name} Job Board
                     </a>
+                    ) : (
+                    <span style={{ color: '#94a3b8', fontSize: '14px' }}>{site.board.name} Job Board (coming soon)</span>
+                    )}
                   </li>
                   {site.board.companiesUrl && (
                   <li style={{ marginBottom: '8px' }}>
