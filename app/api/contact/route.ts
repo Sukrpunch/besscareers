@@ -1,70 +1,52 @@
 import { site } from '../../../lib/site';
 
+// Delivered through Resend from the already-verified bessjobs.com domain.
+const FROM = `${site.name} contact form <noreply@bessjobs.com>`;
+const recent = new Map<string, number[]>(); // per server instance: 5 messages / IP / hour
+
 export async function POST(request: Request) {
   try {
     const { name, email, message, website } = await request.json();
 
-    // Honeypot check — reject if bot filled the hidden field
-    if (website && website.trim() !== '') {
-      console.log(`🚨 Bot detected via honeypot field on ${site.name} contact form`);
+    // Honeypot: real visitors never fill this hidden field
+    if (website && String(website).trim() !== '') {
       return Response.json({ error: 'Invalid submission' }, { status: 400 });
     }
-
-    // Validate input
-    if (!name || !email || !message) {
-      return Response.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      );
+    if (
+      typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string' ||
+      !name.trim() || !message.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      name.length > 200 || email.length > 200 || message.length > 5000
+    ) {
+      return Response.json({ error: 'Please enter your name, a valid email and a message.' }, { status: 400 });
     }
 
-    // Rate limiting check (basic IP extraction from headers)
-    const forwarded = request.headers.get('x-forwarded-for');
-    const ip = forwarded ? forwarded.split(',')[0].trim() : request.headers.get('x-real-ip') || 'unknown';
-
-    // Simple in-memory rate limiting (resets on server restart)
-    // Note: For production, should use Redis or database
-    const rateLimitMap = new Map<string, number[]>();
-    const oneHourAgo = Date.now() - 60 * 60 * 1000;
-
-    if (!rateLimitMap.has(ip)) {
-      rateLimitMap.set(ip, []);
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+    const hits = (recent.get(ip) || []).filter((t) => t > Date.now() - 3600_000);
+    if (hits.length >= 5) {
+      return Response.json({ error: 'Too many messages. Please try again in an hour.' }, { status: 429 });
     }
+    recent.set(ip, [...hits, Date.now()]);
 
-    const timestamps = rateLimitMap.get(ip)!;
-    const recentSubmissions = timestamps.filter(t => t > oneHourAgo);
+    const key = process.env.RESEND_API_KEY;
+    const to = process.env.CONTACT_TO;
+    if (!key || !to) throw new Error('RESEND_API_KEY or CONTACT_TO is not set');
 
-    if (recentSubmissions.length >= 5) {
-      console.log(`🚫 Rate limit exceeded for IP ${ip} on ${site.name} contact form`);
-      return Response.json(
-        { error: 'Too many submissions. Please try again in an hour.' },
-        { status: 429 }
-      );
-    }
-
-    recentSubmissions.push(Date.now());
-    rateLimitMap.set(ip, recentSubmissions);
-
-    // Log contact form submission
-    // TODO: Integrate with email service (Resend, SendGrid, etc.)
-    // For now, log to console and return success
-    console.log('📬 Contact form submission:', {
-      name,
-      email,
-      message,
-      timestamp: new Date().toISOString(),
-      sendTo: site.contactEmail,
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: FROM,
+        to: [to],
+        reply_to: email.trim(),
+        subject: `${site.name} contact: ${name.trim().replace(/\s+/g, ' ')}`,
+        text: `From: ${name.trim()} <${email.trim()}>\n\n${message.trim()}`,
+      }),
     });
+    if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 
-    return Response.json(
-      { success: true, message: 'Thank you! We\'ll get back to you soon.' },
-      { status: 200 }
-    );
+    return Response.json({ success: true });
   } catch (error) {
-    console.error('Contact form error:', error);
-    return Response.json(
-      { error: 'Failed to submit form' },
-      { status: 500 }
-    );
+    console.error(`${site.name} contact form error:`, error);
+    return Response.json({ error: 'We could not send your message. Please try again later.' }, { status: 500 });
   }
 }

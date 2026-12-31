@@ -87,7 +87,7 @@ const ccus: SiteConfig = {
   favicon: '/brand/ccus/icon-32.png',
   appleIcon: '/brand/ccus/apple-touch-icon.png',
   boardLive: false,
-  contactLive: false,
+  contactLive: true,
   host: 'www.ccuscareers.com',
   contactEmail: 'hello@ccuscareers.com',
   contentDir: 'sites/ccus/content',

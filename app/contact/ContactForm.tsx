@@ -6,12 +6,16 @@ import { site } from '../../lib/site';
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
+    setError('');
+    setSubmitted(false);
+    const form = e.currentTarget;
     
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData(form);
     const data = {
       name: formData.get('name'),
       email: formData.get('email'),
@@ -20,15 +24,16 @@ export default function Contact() {
     };
 
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'We could not send your message.');
       setSubmitted(true);
-      (e.target as HTMLFormElement).reset();
+      form.reset();
     } catch (error) {
-      console.error('Error submitting form:', error);
+      setError(error instanceof Error ? error.message : 'We could not send your message.');
     } finally {
       setLoading(false);
     }
@@ -43,6 +48,12 @@ export default function Contact() {
           <p style={{ marginBottom: '32px' }}>
             Have questions about {site.name}? Fill out the form below and we'll get back to you within 24 hours.
           </p>
+
+          {error && (
+            <div role="alert" style={{ backgroundColor: '#fef2f2', border: '1px solid #fecaca', padding: '16px', borderRadius: '8px', marginBottom: '32px', color: '#991b1b' }}>
+              {error}
+            </div>
+          )}
 
           {submitted && (
             <div style={{ backgroundColor: site.accentSoft, border: `1px solid ${site.accentBorder}`, padding: '16px', borderRadius: '8px', marginBottom: '32px', color: site.accentDark }}>
