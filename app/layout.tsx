@@ -142,9 +142,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <a href="/terms" style={{ color: '#64748b', textDecoration: 'none', fontSize: '12px' }}>
                     Terms of Service
                   </a>
+                  {site.contactLive && (
                   <a href="/contact" style={{ color: '#64748b', textDecoration: 'none', fontSize: '12px' }}>
                     Contact
                   </a>
+                  )}
                 </div>
               </div>
             </div>

@@ -12,6 +12,7 @@ export interface SiteConfig {
   favicon?: string;
   appleIcon?: string;
   boardLive: boolean;      // false = the job board shows as "coming soon"
+  contactLive: boolean;    // false = no contact form until it actually delivers mail
   host: string;            // canonical host, no protocol
   contactEmail: string;
   contentDir: string;      // relative to project root
@@ -42,6 +43,7 @@ const bess: SiteConfig = {
   brandB: 'careers',
   icon: '⚡',
   boardLive: true,
+  contactLive: true,
   host: 'www.besscareers.com',
   contactEmail: 'hello@besscareers.com',
   contentDir: 'content',
@@ -85,6 +87,7 @@ const ccus: SiteConfig = {
   favicon: '/brand/ccus/icon-32.png',
   appleIcon: '/brand/ccus/apple-touch-icon.png',
   boardLive: false,
+  contactLive: false,
   host: 'www.ccuscareers.com',
   contactEmail: 'hello@ccuscareers.com',
   contentDir: 'sites/ccus/content',
