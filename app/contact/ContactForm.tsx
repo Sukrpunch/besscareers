@@ -46,7 +46,7 @@ export default function Contact() {
 
         <div style={{ color: '#475569', lineHeight: '1.8', fontSize: '16px' }}>
           <p style={{ marginBottom: '32px' }}>
-            Have questions about {site.name}? Fill out the form below and we'll get back to you within 24 hours.
+            Have questions about {site.name}? Fill out the form below{site.hideBoardUntilLive ? ' to send us a message.' : " and we'll get back to you within 24 hours."}
           </p>
 
           {error && (
@@ -57,7 +57,7 @@ export default function Contact() {
 
           {submitted && (
             <div style={{ backgroundColor: site.accentSoft, border: `1px solid ${site.accentBorder}`, padding: '16px', borderRadius: '8px', marginBottom: '32px', color: site.accentDark }}>
-              ✓ Thank you! We've received your message and will respond within 24 hours.
+              ✓ Thank you! We've received your message{site.hideBoardUntilLive ? '.' : ' and will respond within 24 hours.'}
             </div>
           )}
 

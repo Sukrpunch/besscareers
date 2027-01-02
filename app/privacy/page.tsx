@@ -22,7 +22,7 @@ export default function Privacy() {
             {site.name} collects information you voluntarily provide, such as:
           </p>
           <ul style={{ marginLeft: '24px', marginBottom: '24px' }}>
-            <li>Email address (when you subscribe to updates)</li>
+            <li>{site.hideBoardUntilLive ? 'Email address (when you contact us)' : 'Email address (when you subscribe to updates)'}</li>
             <li>Usage data (pages visited, time spent, clicks)</li>
             <li>Device information (browser type, operating system)</li>
           </ul>
