@@ -14,7 +14,7 @@ export default function Privacy() {
 
         <div style={{ color: '#475569', lineHeight: '1.8', fontSize: '16px' }}>
           <p style={{ marginBottom: '24px' }}>
-            <strong>Last Updated: April 2026</strong>
+            <strong>Last Updated: {site.id === 'bess' ? 'April 2026' : 'January 2027'}</strong>
           </p>
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>1. Information We Collect</h2>
