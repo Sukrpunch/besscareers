@@ -139,7 +139,7 @@ if __name__ == "__main__":
     for site in sys.argv[1:] or SITES:
         guides = load(site).GUIDES
         ROLE_BY_SLUG = {g["slug"]: g["role"] for g in guides}
-        assert len(ROLE_BY_SLUG) == len(guides) == 8, (site, len(guides))
+        assert len(ROLE_BY_SLUG) == len(guides) and 8 <= len(guides) <= 12, (site, len(guides))
         dest = os.path.join(ROOT, "sites", site, "content")
         os.makedirs(dest, exist_ok=True)
         for g in guides:

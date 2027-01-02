@@ -53,6 +53,12 @@ export default function Privacy() {
             )}
           </p>
 
+          {site.id !== 'bess' && (
+          <p style={{ marginBottom: '24px' }}>
+            <strong>Analytics and cookies:</strong> we use Google Analytics, which sets cookies to measure how this site is used. We do not use advertising cookies. You can block or delete cookies in your browser settings.
+          </p>
+          )}
+
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>5. Contact Us</h2>
           <p style={{ marginBottom: '24px' }}>
             {site.contactLive ? (

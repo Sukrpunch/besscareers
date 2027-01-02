@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OCC = {
     "113013": "Facilities managers", "113021": "Computer and information systems managers",
     "119021": "Construction managers", "119041": "Architectural and engineering managers",
-    "131082": "Project management specialists",
+    "131051": "Cost estimators", "131082": "Project management specialists",
     "151212": "Information security analysts", "151221": "Computer and information research scientists",
     "151231": "Computer network support specialists", "151241": "Computer network architects",
     "151244": "Network and computer systems administrators", "151252": "Software developers",
@@ -20,7 +20,8 @@ OCC = {
     "172161": "Nuclear engineers", "172199": "Engineers, all other",
     "173023": "Electrical and electronic engineering technologists and technicians",
     "173024": "Electro-mechanical and mechatronics technologists and technicians",
-    "194051": "Nuclear technicians", "472111": "Electricians",
+    "194051": "Nuclear technicians", "195011": "Occupational health and safety specialists",
+    "472111": "Electricians",
     "492095": "Electrical and electronics repairers, powerhouse, substation, and relay",
     "499021": "Heating, air conditioning, and refrigeration mechanics and installers",
     "499051": "Electrical power-line installers and repairers",
@@ -30,8 +31,10 @@ OCC = {
 }
 KEYS = {"12": "p25", "13": "median", "14": "p75"}
 
-ids = [f"OEUN0000000000000{o}{d}" for o in OCC for d in KEYS]
-out = {}
+# Only occupations not already in the file are requested; pass --all to refresh everything.
+path = os.path.join(HERE, "bls-wages.json")
+out = json.load(open(path)) if os.path.exists(path) and "--all" not in sys.argv else {}
+ids = [f"OEUN0000000000000{o}{d}" for o in OCC if o not in out for d in KEYS]
 for i in range(0, len(ids), 25):
     req = urllib.request.Request("https://api.bls.gov/publicAPI/v1/timeseries/data/",
                                  data=json.dumps({"seriesid": ids[i:i + 25]}).encode(),
@@ -49,7 +52,7 @@ for i in range(0, len(ids), 25):
                 "value": d["value"], "year": d["year"], "footnotes": [f.get("text") for f in d.get("footnotes", []) if f]}
 
 missing = [o for o in OCC if any(k not in out.get(o, {}) for k in KEYS.values())]
-json.dump(out, open(os.path.join(HERE, "bls-wages.json"), "w"), indent=1, sort_keys=True)
+json.dump(out, open(path, "w"), indent=1, sort_keys=True)
 for o, n in OCC.items():
     v = out.get(o, {})
     print(o[:2] + "-" + o[2:], n, [(v[k]["value"], v[k]["year"], v[k]["footnotes"]) for k in KEYS.values() if k in v])

@@ -274,3 +274,144 @@ GUIDES = [
         sources=[HAZMAT, ("Global Electronics Association (formerly IPC)", "https://www.electronics.org/")],
     ),
 ]
+
+Y145 = ("ASME Y14.5: dimensioning and tolerancing",
+        "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing")
+IPC = ("Global Electronics Association (formerly IPC): electronics standards", "https://www.electronics.org/")
+PART15 = ("47 CFR Part 15: radio frequency devices", "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15")
+
+GUIDES += [
+    dict(
+        slug="robot-mechanical-engineer", role="Robot Mechanical Engineer",
+        title="Humanoid Robot Mechanical Engineer",
+        desc="Structures, hands, housings and thermal design for humanoid robots, with related pay.",
+        occ=["172141"],
+        intro="Mechanical engineers shape the body of the robot: the frame, limbs, hands, housings and the way heat, cables and batteries fit inside. Every gram has to be moved by a motor, and the design has to survive bumps and falls.",
+        do=[
+            "Design structures, joints, hands, covers and enclosures",
+            "Package actuators, electronics, cables and batteries",
+            "Analyse strength, fatigue, impact and heat",
+            "Build and test prototypes, then fix what breaks",
+            "Prepare parts for production with suppliers and manufacturing",
+        ],
+        skills=[
+            ("Design", "3D CAD, tolerance analysis and drawings to ASME Y14.5"),
+            ("Analysis", "Finite element, dynamics and thermal analysis, checked against test"),
+            ("Processes", "Machining, sheet metal, casting, moulding and additive manufacturing"),
+            ("Safety by design", "Pinch points, edges, mass and stored energy around people"),
+        ],
+        creds=[
+            ("Mechanical engineering degree", "The usual background"),
+            ("A portfolio of built hardware", "Mechanisms you designed and tested say more than a list of tools"),
+            ("PE license", "Rarely needed for product design work"),
+        ],
+        getin="Engineers from consumer electronics, automotive, aerospace, medical devices and competition robotics are well placed. Show a design that went from sketch to tested part, including what failed and what you changed.",
+        faq=[
+            ("How is this different from an actuator engineer?", "Actuator engineers own the motor, transmission and sensing inside a joint. Mechanical engineers own the structure, hands and packaging around and between the joints. Small teams combine the two."),
+            ("Are hands a separate specialty?", "They can be. Hands pack actuation, sensing and wiring into very little space, and some employers hire for them specifically."),
+        ],
+        related=["robot-actuator-engineer", "robot-manufacturing-engineer", "robot-safety-engineer"],
+        sources=[Y145, ISO25785, OSHA,
+                 ("NCEES PE exam: Mechanical", "https://ncees.org/exams/pe-exam/mechanical/")],
+    ),
+    dict(
+        slug="robot-electrical-engineer", role="Robot Electrical Engineer",
+        title="Humanoid Robot Electrical Engineer",
+        desc="Power, circuit boards, wiring and compliance inside a humanoid robot, with related pay.",
+        occ=["172071", "172072"],
+        intro="Electrical engineers design the robot's nervous system and power supply: batteries, power distribution, circuit boards, motor electronics, sensor links and the harnesses that have to keep flexing at every joint.",
+        do=[
+            "Design circuit boards for power, motor control, sensing and compute",
+            "Define power distribution, battery protection and charging",
+            "Route wiring through moving joints and specify connectors",
+            "Debug noise, thermal and reliability problems on real robots",
+            "Prepare designs for compliance testing and production",
+        ],
+        skills=[
+            ("Circuit design", "Schematic capture and layout, power electronics and signal integrity"),
+            ("Buses", "CAN, EtherCAT, Ethernet and high-speed camera links"),
+            ("Lab work", "Oscilloscopes, power analysers and careful fault finding"),
+            ("Compliance", "Electromagnetic emissions (47 CFR Part 15), lithium battery transport and workmanship standards"),
+        ],
+        creds=[
+            ("Electrical or electronics engineering degree", "The usual background"),
+            ("Boards you have brought up", "Practical debugging experience is what gets tested in interviews"),
+            ("IPC certification training", "Useful shared language with assembly suppliers"),
+        ],
+        getin="Electronics engineers from drones, electric vehicles, consumer devices and industrial automation bring the core skills. What a humanoid adds is tight space, constant movement and large, fast changes in motor current.",
+        faq=[
+            ("Is this the same as firmware engineering?", "No, though the two work closely. Electrical engineers own the circuits and wiring; firmware engineers own the code that runs on the microcontrollers."),
+            ("Do batteries fall under this role?", "Often at smaller companies. Larger teams may have separate battery engineers for cells, packs and management electronics."),
+        ],
+        related=["robot-firmware-engineer", "robot-actuator-engineer", "robot-hardware-technician"],
+        sources=[PART15, HAZMAT, IPC,
+                 ("NCEES PE exam: Electrical and Computer", "https://ncees.org/exams/pe-exam/electrical-and-computer/")],
+    ),
+    dict(
+        slug="robot-firmware-engineer", role="Robot Firmware Engineer",
+        title="Robot Firmware and Embedded Systems Engineer",
+        desc="Motor control, sensor drivers and real-time code close to the hardware, with related pay.",
+        occ=["172061", "151252"],
+        intro="Firmware engineers write the code that runs next to the motors and sensors. It closes control loops thousands of times a second, reports what the hardware is doing and has to behave sensibly when something goes wrong.",
+        do=[
+            "Write motor control, sensor and power management firmware",
+            "Implement communication between joints and the main computer",
+            "Bring up new boards with electrical engineers",
+            "Build bootloaders, updates, logging and diagnostics",
+            "Define fault detection and safe behaviour, and test it",
+        ],
+        skills=[
+            ("Languages", "C and C++, with Python for test tooling; some teams use Rust"),
+            ("Real-time systems", "Microcontrollers, interrupts, timing and real-time operating systems"),
+            ("Motor control", "Field-oriented control, current loops and encoders"),
+            ("Buses and debugging", "CAN, EtherCAT, SPI and I2C, with logic analysers and oscilloscopes"),
+        ],
+        creds=[
+            ("Computer, electrical or software degree", "Common backgrounds"),
+            ("Embedded projects you can explain", "Code that ran on real hardware matters more than certificates"),
+            ("Functional safety knowledge", "ISO 13849 or IEC 61508 experience helps where firmware carries safety functions"),
+        ],
+        getin="Embedded developers from automotive, drones, industrial drives and consumer electronics can move across. Build a small motor controller end to end, measure its timing and be ready to discuss how you debugged it.",
+        faq=[
+            ("How is this different from robotics software?", "Firmware runs on the microcontrollers beside the hardware, with strict timing. Robotics software runs on the main computers and handles planning and behaviour."),
+            ("Is control theory required?", "For motor control work, yes in practice. For drivers, communications and tooling, less so."),
+        ],
+        related=["robot-electrical-engineer", "robot-controls-engineer", "robotics-software-engineer"],
+        sources=[ROS, A3DOCS, ISO1],
+    ),
+    dict(
+        slug="robot-manufacturing-engineer", role="Robot Manufacturing Engineer",
+        title="Humanoid Robot Manufacturing Engineer",
+        desc="Taking robots from hand-built prototypes to repeatable production, with related pay.",
+        occ=["172112"],
+        intro="Manufacturing engineers turn a prototype that a few experts can build into a product a line can build. They design the assembly process, the tooling and the tests that show each robot works before it leaves.",
+        do=[
+            "Plan assembly lines, work instructions and fixtures",
+            "Review designs early so they can be built and serviced",
+            "Develop calibration and end-of-line tests with engineering",
+            "Track defects to their cause and fix the process or the design",
+            "Bring suppliers and new product versions into production",
+        ],
+        skills=[
+            ("Process design", "Assembly sequencing, line balancing, fixtures and error proofing"),
+            ("Quality", "Root cause analysis, process capability and traceability"),
+            ("Electromechanical assembly", "Motors, gearboxes, harnesses, boards and batteries"),
+            ("Data", "Test data, yield tracking and simple scripting"),
+        ],
+        creds=[
+            ("Manufacturing, industrial or mechanical engineering degree", "Common backgrounds"),
+            ("ASQ Six Sigma Black Belt or Certified Quality Engineer", "General process and quality credentials"),
+            ("New product introduction experience", "Having taken a product from prototype to volume is directly relevant"),
+        ],
+        getin="People who have launched electromechanical products in automotive, electronics, appliances or medical devices know the pattern. Expect designs that still change often, and build processes that can absorb it.",
+        faq=[
+            ("How is this different from a deployment engineer?", "Manufacturing engineers work on how robots are built. Deployment engineers work on how finished robots are installed and used at a customer site."),
+            ("Is there much hands-on work?", "Usually. Expect time on the floor building, timing and troubleshooting alongside technicians."),
+        ],
+        related=["robot-mechanical-engineer", "robot-hardware-technician", "robot-deployment-engineer"],
+        sources=[IPC,
+                 ("ASQ Six Sigma Black Belt", "https://www.asq.org/cert/six-sigma-black-belt"),
+                 ("ASQ Certified Quality Engineer", "https://www.asq.org/cert/quality-engineer"),
+                 HAZMAT],
+    ),
+]

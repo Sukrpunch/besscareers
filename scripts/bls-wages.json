@@ -71,6 +71,24 @@
   },
   "title": "Architectural and engineering managers"
  },
+ "131051": {
+  "median": {
+   "footnotes": [],
+   "value": "78740",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "61150",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "101850",
+   "year": "2025"
+  },
+  "title": "Cost estimators"
+ },
  "131082": {
   "median": {
    "footnotes": [],
@@ -466,6 +484,24 @@
    "year": "2025"
   },
   "title": "Nuclear technicians"
+ },
+ "195011": {
+  "median": {
+   "footnotes": [],
+   "value": "90150",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "69560",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "111690",
+   "year": "2025"
+  },
+  "title": "Occupational health and safety specialists"
  },
  "472111": {
   "median": {
