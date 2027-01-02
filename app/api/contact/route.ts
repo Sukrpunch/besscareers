@@ -1,7 +1,7 @@
 import { site } from '../../../lib/site';
 
-// Delivered through Resend from the already-verified bessjobs.com domain.
-const FROM = `${site.name} contact form <noreply@bessjobs.com>`;
+// Delivered through Resend. BESScareers sends from bessjobs.com; every other careers site from the shared Intragentic mailbox.
+const FROM = `${site.name} contact form <${site.id === 'bess' ? 'noreply@bessjobs.com' : 'hello@intragentic.com'}>`;
 const recent = new Map<string, number[]>(); // per server instance: 5 messages / IP / hour
 
 export async function POST(request: Request) {
