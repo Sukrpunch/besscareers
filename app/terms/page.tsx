@@ -3,6 +3,7 @@ import { site } from '../../lib/site';
 export const metadata = {
   title: `Terms of Service - ${site.name}`,
   description: `Terms of service for ${site.name}`,
+  ...(site.hideBoardUntilLive ? { alternates: { canonical: '/terms' } } : {}),
 };
 
 export default function Terms() {

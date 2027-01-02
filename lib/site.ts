@@ -1,6 +1,7 @@
 // Single source of truth for per-site branding/copy. One codebase, many deployments:
 // each Vercel project sets SITE=<id> (default: bess). next.config.js exposes it as NEXT_PUBLIC_SITE.
 import path from 'path';
+import blsStats from './bls-stats.json'; // written by scripts/make-guides.py from BLS API data
 
 export interface SiteConfig {
   id: string;
@@ -12,6 +13,8 @@ export interface SiteConfig {
   favicon?: string;
   appleIcon?: string;
   boardLive: boolean;      // false = the job board shows as "coming soon"
+  hideBoardUntilLive?: boolean; // with boardLive false: show no board link, button or copy at all
+  copyrightYear?: number;  // footer year; defaults to 2026
   contactLive: boolean;    // false = no contact form until it actually delivers mail
   host: string;            // canonical host, no protocol
   contactEmail: string;
@@ -119,7 +122,167 @@ const ccus: SiteConfig = {
   redirects: [],
 };
 
-const SITES: Record<string, SiteConfig> = { bess, ccus };
+const nuclear: SiteConfig = {
+  id: 'nuclear',
+  name: 'AdvancedNuclearcareers',
+  brandA: 'AdvancedNuclear',
+  brandB: 'careers',
+  icon: '⚛️',
+  logo: '/brand/nuclear/mark.svg',
+  favicon: '/brand/nuclear/icons/icon-32.png',
+  appleIcon: '/brand/nuclear/icons/apple-touch-icon.png',
+  boardLive: false,
+  hideBoardUntilLive: true,
+  contactLive: true,
+  copyrightYear: 2027,
+  host: 'www.advancednuclearcareers.com',
+  contactEmail: 'hello@advancednuclearcareers.com',
+  contentDir: 'sites/nuclear/content',
+  accent: '#7c3aed',
+  accentLight: '#a78bfa',
+  accentSoft: '#ede9fe',
+  accentBorder: '#c4b5fd',
+  accentDark: '#5b21b6',
+  industryShort: 'advanced nuclear',
+  industryLong: 'Advanced Nuclear',
+  audienceNoun: 'professionals',
+  metaDescription: 'Career guides for advanced nuclear work: reactor engineering, licensing, operations, radiation protection, quality and fuels, with BLS wage data.',
+  footerBlurb: 'Career guides for advanced nuclear professionals.',
+  ecosystem: '',
+  hero: {
+    line1: 'Master Advanced Nuclear.',
+    line2: 'Build Your Future.',
+    sub: 'Career guides for the people who design, license, build and run advanced reactors.',
+  },
+  stats: blsStats.nuclear,
+  ctaHeading: 'Ready to Build Your Nuclear Career?',
+  ctaSub: 'Compare roles, skills, credentials and government wage data across our career guides.',
+  board: { name: 'AdvancedNuclearJobs', url: 'https://www.advancednuclearjobs.com' },
+  articleCtaSub: (role) => `Explore ${role} roles on AdvancedNuclearJobs.`,
+  redirects: [],
+};
+
+const gridtech: SiteConfig = {
+  id: 'gridtech',
+  name: 'GridTechcareers',
+  brandA: 'GridTech',
+  brandB: 'careers',
+  icon: '⚡',
+  logo: '/brand/gridtech/mark.svg',
+  favicon: '/brand/gridtech/icons/icon-32.png',
+  appleIcon: '/brand/gridtech/icons/apple-touch-icon.png',
+  boardLive: false,
+  hideBoardUntilLive: true,
+  contactLive: true,
+  copyrightYear: 2027,
+  host: 'www.gridtechcareers.com',
+  contactEmail: 'hello@gridtechcareers.com',
+  contentDir: 'sites/gridtech/content',
+  accent: '#0284c7',
+  accentLight: '#38bdf8',
+  accentSoft: '#e0f2fe',
+  accentBorder: '#7dd3fc',
+  accentDark: '#075985',
+  industryShort: 'grid technology',
+  industryLong: 'Grid Technology',
+  audienceNoun: 'professionals',
+  metaDescription: 'Career guides for grid technology work: transmission planning, interconnection, protection, power electronics, grid software and operations, with BLS wage data.',
+  footerBlurb: 'Career guides for grid technology professionals.',
+  ecosystem: '',
+  hero: {
+    line1: 'Master the Grid.',
+    line2: 'Build Your Future.',
+    sub: 'Career guides for the people who plan, connect, protect and operate the electric grid.',
+  },
+  stats: blsStats.gridtech,
+  ctaHeading: 'Ready to Build Your Grid Career?',
+  ctaSub: 'Compare roles, skills, credentials and government wage data across our career guides.',
+  board: { name: 'GridTechJobs', url: 'https://www.gridtechjobs.com' },
+  articleCtaSub: (role) => `Explore ${role} roles on GridTechJobs.`,
+  redirects: [],
+};
+
+const datacenter: SiteConfig = {
+  id: 'datacenter',
+  name: 'TopDataCentercareers',
+  brandA: 'TopDataCenter',
+  brandB: 'careers',
+  icon: '🖥️',
+  logo: '/brand/datacenter/mark.svg',
+  favicon: '/brand/datacenter/icons/icon-32.png',
+  appleIcon: '/brand/datacenter/icons/apple-touch-icon.png',
+  boardLive: false,
+  hideBoardUntilLive: true,
+  contactLive: true,
+  copyrightYear: 2027,
+  host: 'www.topdatacentercareers.com',
+  contactEmail: 'hello@topdatacentercareers.com',
+  contentDir: 'sites/datacenter/content',
+  accent: '#4f46e5',
+  accentLight: '#818cf8',
+  accentSoft: '#e0e7ff',
+  accentBorder: '#a5b4fc',
+  accentDark: '#3730a3',
+  industryShort: 'data center',
+  industryLong: 'Data Center',
+  audienceNoun: 'professionals',
+  metaDescription: 'Career guides for data center work: technicians, critical facilities, electrical and cooling engineering, networks and construction, with BLS wage data.',
+  footerBlurb: 'Career guides for data center professionals.',
+  ecosystem: '',
+  hero: {
+    line1: 'Master the Data Center.',
+    line2: 'Build Your Future.',
+    sub: 'Career guides for the people who design, build and run data centers.',
+  },
+  stats: blsStats.datacenter,
+  ctaHeading: 'Ready to Build Your Data Center Career?',
+  ctaSub: 'Compare roles, skills, credentials and government wage data across our career guides.',
+  board: { name: 'TopDataCenterJobs', url: 'https://www.topdatacenterjobs.com' },
+  articleCtaSub: (role) => `Explore ${role} roles on TopDataCenterJobs.`,
+  redirects: [],
+};
+
+const robot: SiteConfig = {
+  id: 'robot',
+  name: 'HumanoidRobotcareers',
+  brandA: 'HumanoidRobot',
+  brandB: 'careers',
+  icon: '🤖',
+  logo: '/brand/robot/mark.svg',
+  favicon: '/brand/robot/icons/icon-32.png',
+  appleIcon: '/brand/robot/icons/apple-touch-icon.png',
+  boardLive: false,
+  hideBoardUntilLive: true,
+  contactLive: true,
+  copyrightYear: 2027,
+  host: 'www.humanoidrobotcareers.com',
+  contactEmail: 'hello@humanoidrobotcareers.com',
+  contentDir: 'sites/robot/content',
+  accent: '#e11d48',
+  accentLight: '#fb7185',
+  accentSoft: '#ffe4e6',
+  accentBorder: '#fda4af',
+  accentDark: '#9f1239',
+  industryShort: 'humanoid robotics',
+  industryLong: 'Humanoid Robotics',
+  audienceNoun: 'professionals',
+  metaDescription: 'Career guides for humanoid robotics: software, controls, robot learning, actuators, perception, safety and deployment, with BLS wage data.',
+  footerBlurb: 'Career guides for humanoid robotics professionals.',
+  ecosystem: '',
+  hero: {
+    line1: 'Master Humanoid Robotics.',
+    line2: 'Build Your Future.',
+    sub: 'Career guides for the people who design, program, test and deploy humanoid robots.',
+  },
+  stats: blsStats.robot,
+  ctaHeading: 'Ready to Build Your Robotics Career?',
+  ctaSub: 'Compare roles, skills, credentials and government wage data across our career guides.',
+  board: { name: 'HumanoidRobotJobs', url: 'https://www.humanoidrobotjobs.com' },
+  articleCtaSub: (role) => `Explore ${role} roles on HumanoidRobotJobs.`,
+  redirects: [],
+};
+
+const SITES: Record<string, SiteConfig> = { bess, ccus, nuclear, gridtech, datacenter, robot };
 
 export function getSite(): SiteConfig {
   const id = process.env.NEXT_PUBLIC_SITE || process.env.SITE || 'bess';

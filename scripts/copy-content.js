@@ -1,6 +1,13 @@
 // Copies the active site's MDX into public/content (legacy behaviour, now per-site and clean).
 const fs = require('fs'); const path = require('path');
-const dirs = { bess: 'content', ccus: 'sites/ccus/content' };
+const dirs = {
+  bess: 'content',
+  ccus: 'sites/ccus/content',
+  nuclear: 'sites/nuclear/content',
+  gridtech: 'sites/gridtech/content',
+  datacenter: 'sites/datacenter/content',
+  robot: 'sites/robot/content',
+};
 const id = process.env.SITE || 'bess';
 const src = dirs[id]; if (!src) { console.error('Unknown SITE', id); process.exit(1); }
 const dest = path.join('public', 'content');

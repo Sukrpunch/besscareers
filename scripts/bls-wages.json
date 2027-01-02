@@ -1,0 +1,614 @@
+{
+ "113013": {
+  "median": {
+   "footnotes": [],
+   "value": "106660",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "82020",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "138870",
+   "year": "2025"
+  },
+  "title": "Facilities managers"
+ },
+ "113021": {
+  "median": {
+   "footnotes": [],
+   "value": "175140",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "138060",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "220730",
+   "year": "2025"
+  },
+  "title": "Computer and information systems managers"
+ },
+ "119021": {
+  "median": {
+   "footnotes": [],
+   "value": "114990",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "88550",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "151640",
+   "year": "2025"
+  },
+  "title": "Construction managers"
+ },
+ "119041": {
+  "median": {
+   "footnotes": [],
+   "value": "171270",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "139360",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "212500",
+   "year": "2025"
+  },
+  "title": "Architectural and engineering managers"
+ },
+ "131082": {
+  "median": {
+   "footnotes": [],
+   "value": "102320",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "78440",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "133100",
+   "year": "2025"
+  },
+  "title": "Project management specialists"
+ },
+ "151212": {
+  "median": {
+   "footnotes": [],
+   "value": "129180",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "97810",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "163500",
+   "year": "2025"
+  },
+  "title": "Information security analysts"
+ },
+ "151221": {
+  "median": {
+   "footnotes": [],
+   "value": "140300",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "103570",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "188700",
+   "year": "2025"
+  },
+  "title": "Computer and information research scientists"
+ },
+ "151231": {
+  "median": {
+   "footnotes": [],
+   "value": "76220",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "58240",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "98750",
+   "year": "2025"
+  },
+  "title": "Computer network support specialists"
+ },
+ "151241": {
+  "median": {
+   "footnotes": [],
+   "value": "134050",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "104620",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "168200",
+   "year": "2025"
+  },
+  "title": "Computer network architects"
+ },
+ "151244": {
+  "median": {
+   "footnotes": [],
+   "value": "99130",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "78010",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "126640",
+   "year": "2025"
+  },
+  "title": "Network and computer systems administrators"
+ },
+ "151252": {
+  "median": {
+   "footnotes": [],
+   "value": "135980",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "105210",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "171980",
+   "year": "2025"
+  },
+  "title": "Software developers"
+ },
+ "152051": {
+  "median": {
+   "footnotes": [],
+   "value": "120230",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "85660",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "158880",
+   "year": "2025"
+  },
+  "title": "Data scientists"
+ },
+ "172041": {
+  "median": {
+   "footnotes": [],
+   "value": "125040",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "97820",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "157190",
+   "year": "2025"
+  },
+  "title": "Chemical engineers"
+ },
+ "172051": {
+  "median": {
+   "footnotes": [],
+   "value": "100840",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "79930",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "129680",
+   "year": "2025"
+  },
+  "title": "Civil engineers"
+ },
+ "172061": {
+  "median": {
+   "footnotes": [],
+   "value": "161740",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "126090",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "202990",
+   "year": "2025"
+  },
+  "title": "Computer hardware engineers"
+ },
+ "172071": {
+  "median": {
+   "footnotes": [],
+   "value": "120630",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "92830",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "152950",
+   "year": "2025"
+  },
+  "title": "Electrical engineers"
+ },
+ "172072": {
+  "median": {
+   "footnotes": [],
+   "value": "130220",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "101680",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "167670",
+   "year": "2025"
+  },
+  "title": "Electronics engineers, except computer"
+ },
+ "172111": {
+  "median": {
+   "footnotes": [],
+   "value": "115160",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "90930",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "142980",
+   "year": "2025"
+  },
+  "title": "Health and safety engineers, except mining safety engineers and inspectors"
+ },
+ "172112": {
+  "median": {
+   "footnotes": [],
+   "value": "102440",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "83600",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "129250",
+   "year": "2025"
+  },
+  "title": "Industrial engineers"
+ },
+ "172131": {
+  "median": {
+   "footnotes": [],
+   "value": "112860",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "88080",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "142720",
+   "year": "2025"
+  },
+  "title": "Materials engineers"
+ },
+ "172141": {
+  "median": {
+   "footnotes": [],
+   "value": "104110",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "84130",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "132590",
+   "year": "2025"
+  },
+  "title": "Mechanical engineers"
+ },
+ "172161": {
+  "median": {
+   "footnotes": [],
+   "value": "133970",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "108690",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "163630",
+   "year": "2025"
+  },
+  "title": "Nuclear engineers"
+ },
+ "172199": {
+  "median": {
+   "footnotes": [],
+   "value": "122930",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "90970",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "158090",
+   "year": "2025"
+  },
+  "title": "Engineers, all other"
+ },
+ "173023": {
+  "median": {
+   "footnotes": [],
+   "value": "78190",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "61610",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "97650",
+   "year": "2025"
+  },
+  "title": "Electrical and electronic engineering technologists and technicians"
+ },
+ "173024": {
+  "median": {
+   "footnotes": [],
+   "value": "73900",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "59780",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "88540",
+   "year": "2025"
+  },
+  "title": "Electro-mechanical and mechatronics technologists and technicians"
+ },
+ "194051": {
+  "median": {
+   "footnotes": [],
+   "value": "110240",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "99110",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "123990",
+   "year": "2025"
+  },
+  "title": "Nuclear technicians"
+ },
+ "472111": {
+  "median": {
+   "footnotes": [],
+   "value": "63190",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "49430",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "83940",
+   "year": "2025"
+  },
+  "title": "Electricians"
+ },
+ "492095": {
+  "median": {
+   "footnotes": [],
+   "value": "103020",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "81860",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "118870",
+   "year": "2025"
+  },
+  "title": "Electrical and electronics repairers, powerhouse, substation, and relay"
+ },
+ "499021": {
+  "median": {
+   "footnotes": [],
+   "value": "61010",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "48360",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "77060",
+   "year": "2025"
+  },
+  "title": "Heating, air conditioning, and refrigeration mechanics and installers"
+ },
+ "499051": {
+  "median": {
+   "footnotes": [],
+   "value": "95320",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "67270",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "109740",
+   "year": "2025"
+  },
+  "title": "Electrical power-line installers and repairers"
+ },
+ "518011": {
+  "median": {
+   "footnotes": [],
+   "value": "122890",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "109440",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "130490",
+   "year": "2025"
+  },
+  "title": "Nuclear power reactor operators"
+ },
+ "518012": {
+  "median": {
+   "footnotes": [],
+   "value": "106730",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "90200",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "130940",
+   "year": "2025"
+  },
+  "title": "Power distributors and dispatchers"
+ },
+ "518021": {
+  "median": {
+   "footnotes": [],
+   "value": "78620",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "63160",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "101150",
+   "year": "2025"
+  },
+  "title": "Stationary engineers and boiler operators"
+ },
+ "519061": {
+  "median": {
+   "footnotes": [],
+   "value": "48570",
+   "year": "2025"
+  },
+  "p25": {
+   "footnotes": [],
+   "value": "39890",
+   "year": "2025"
+  },
+  "p75": {
+   "footnotes": [],
+   "value": "61440",
+   "year": "2025"
+  },
+  "title": "Inspectors, testers, sorters, samplers, and weighers"
+ }
+}

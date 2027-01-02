@@ -148,6 +148,7 @@ export default function Contact() {
             </button>
           </form>
 
+          {!(site.hideBoardUntilLive && !site.boardLive) && (
           <div style={{ backgroundColor: '#f8fafc', padding: '32px', borderRadius: '8px', marginBottom: '32px' }}>
             <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '16px' }}>For Job Postings & Recruiting</h2>
             <p style={{ marginBottom: '16px' }}>
@@ -158,6 +159,7 @@ export default function Contact() {
               {' '}to post jobs or find {site.industryShort} {site.audienceNoun}.
             </p>
           </div>
+          )}
         </div>
       </section>
     </div>

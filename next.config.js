@@ -12,6 +12,10 @@ const nextConfig = {
         { source: '/bess-project-lifecycle', destination: '/bess-project-manager', permanent: true },
       ],
       ccus: [],
+      nuclear: [],
+      gridtech: [],
+      datacenter: [],
+      robot: [],
     };
     return byLocale[SITE] || [];
   },

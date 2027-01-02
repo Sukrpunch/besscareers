@@ -19,7 +19,7 @@ html {
 .guide-body p { margin: 1rem 0; }
 .guide-body ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0; }
 .guide-body li { margin-bottom: 0.4rem; }
-.guide-body a { color: #0f766e; text-decoration: underline; }
+.guide-body a { color: var(--guide-link, #0f766e); text-decoration: underline; }
 .guide-body .table-wrap { overflow-x: auto; margin: 1.25rem 0; border: 1px solid #e2e8f0; border-radius: 10px; }
 .guide-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .guide-body th { background: #f1f5f9; color: #0f172a; text-align: left; font-weight: 700; }
@@ -28,4 +28,10 @@ html {
 @media (max-width: 600px) {
   .guide-body table { font-size: 0.8rem; line-height: 1.45; }
   .guide-body th, .guide-body td { padding: 8px 6px; }
+}
+
+/* Sites with long brand names: keep the nav on one line on phones */
+@media (max-width: 600px) {
+  .nav-long .nav-brand { font-size: 17px; }
+  .nav-long .nav-home { display: none; }
 }

@@ -208,6 +208,10 @@ export default function Home() {
           >
             Browse Jobs on {site.board.name} →
           </a>
+          ) : site.hideBoardUntilLive ? (
+          <a href="#articles" style={{ display: 'inline-block', backgroundColor: 'white', color: site.accent, fontWeight: 'bold', padding: '16px 32px', borderRadius: '8px', textDecoration: 'none', fontSize: '16px' }}>
+            Explore Career Guides →
+          </a>
           ) : (
           <p style={{ fontWeight: 'bold', fontSize: '18px' }}>{site.board.name} job board coming soon</p>
           )}

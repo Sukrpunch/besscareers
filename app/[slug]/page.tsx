@@ -132,6 +132,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
   const { metadata, content } = parseMDX(articlePath);
   const isGuide = site.id !== 'bess';
+  const hideBoard = !site.boardLive && !!site.hideBoardUntilLive;
   const htmlContent = isGuide ? renderGuide(content) : markdownToHtml(content);
 
   return (
@@ -169,6 +170,7 @@ export default async function ArticlePage({ params }: PageProps) {
           style={{
             lineHeight: '1.8',
             color: '#1e293b',
+            ...(site.hideBoardUntilLive ? ({ '--guide-link': site.accentDark } as React.CSSProperties) : {}),
           }}
           suppressHydrationWarning
         />
@@ -181,8 +183,13 @@ export default async function ArticlePage({ params }: PageProps) {
             Ready to Start Your {metadata.role} Career?
           </h2>
           <p style={{ fontSize: '18px', color: site.accentSoft, marginBottom: '32px' }}>
-            {site.boardLive ? site.articleCtaSub(metadata.role) : `The ${site.board.name} job board is coming soon.`}
+            {site.boardLive ? site.articleCtaSub(metadata.role) : hideBoard ? site.ctaSub : `The ${site.board.name} job board is coming soon.`}
           </p>
+          {hideBoard && (
+          <a href="/#articles" style={{ display: 'inline-block', backgroundColor: 'white', color: site.accent, fontWeight: 'bold', padding: '16px 32px', borderRadius: '8px', textDecoration: 'none', fontSize: '16px' }}>
+            See All Career Guides →
+          </a>
+          )}
           {site.boardLive && (
           <a
             href={site.board.url}

@@ -3,6 +3,7 @@ import { site } from '../../lib/site';
 export const metadata = {
   title: `Privacy Policy - ${site.name}`,
   description: `Privacy policy for ${site.name}`,
+  ...(site.hideBoardUntilLive ? { alternates: { canonical: '/privacy' } } : {}),
 };
 
 export default function Privacy() {
@@ -43,7 +44,13 @@ export default function Privacy() {
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>4. Third-Party Links</h2>
           <p style={{ marginBottom: '24px' }}>
+            {!site.boardLive && site.hideBoardUntilLive ? (
+            `${site.name} contains links to external sites. We are not responsible for the privacy practices of these third-party sites.`
+            ) : (
+            <>
             {site.name} contains links to external sites (such as {site.board.name}.com). We are not responsible for the privacy practices of these third-party sites.
+            </>
+            )}
           </p>
 
           <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginTop: '32px', marginBottom: '16px' }}>5. Contact Us</h2>

@@ -4,6 +4,9 @@ import { GoogleAnalytics } from './components/GoogleAnalytics';
 import { site, baseUrl } from '../lib/site';
 
 const siteTitle = `${site.name} — ${site.industryLong} Careers`;
+const hideBoard = !site.boardLive && !!site.hideBoardUntilLive;
+// Long brand names need a smaller nav on phones (see .nav-long in globals.css).
+const longBrand = (site.brandA + site.brandB).length > 14;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -46,16 +49,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body style={{ margin: 0, padding: 0, fontFamily: 'system-ui, -apple-system, sans-serif', backgroundColor: 'white', color: '#1e293b' }}>
         <GoogleAnalytics />
         {/* Navigation */}
-        <nav style={{ borderBottom: '1px solid #e2e8f0', backgroundColor: 'white', position: 'sticky', top: 0, zIndex: 100 }}>
+        <nav className={longBrand ? 'nav-long' : undefined} style={{ borderBottom: '1px solid #e2e8f0', backgroundColor: 'white', position: 'sticky', top: 0, zIndex: 100 }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', paddingLeft: '20px', paddingRight: '20px', paddingTop: '16px', paddingBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <a href="/" style={{ fontSize: '24px', fontWeight: 'bold', textDecoration: 'none', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '12px' }}>
               <BrandMark size={40} radius="8px" fontSize="24px" />
-              <div>
+              <div className={longBrand ? 'nav-brand' : undefined}>
                 <span style={{ color: '#0f172a' }}>{site.brandA}</span><span style={{ color: site.accent }}>{site.brandB}</span>
               </div>
             </a>
             <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
-              <a href="/" style={{ color: '#64748b', textDecoration: 'none', fontSize: '16px' }}>
+              <a href="/" className={longBrand ? 'nav-home' : undefined} style={{ color: '#64748b', textDecoration: 'none', fontSize: '16px' }}>
                 Home
               </a>
               <a href="/#articles" style={{ color: '#64748b', textDecoration: 'none', fontSize: '16px' }}>
@@ -108,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
 
               {/* External */}
+              {!hideBoard && (
               <div>
                 <h4 style={{ fontSize: '14px', fontWeight: 'bold', textTransform: 'uppercase', color: '#0f172a', marginBottom: '16px', letterSpacing: '0.05em' }}>
                   Jobs
@@ -132,13 +136,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   )}
                 </ul>
               </div>
+              )}
             </div>
 
             {/* Copyright & Bottom Links */}
             <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '32px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
                 <p style={{ color: '#64748b', fontSize: '14px', margin: 0 }}>
-                  © 2026 {site.name}. {site.ecosystem}
+                  {`© ${site.copyrightYear ?? 2026} `}{site.name}. {site.ecosystem}
                 </p>
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
                   <a href="/privacy" style={{ color: '#64748b', textDecoration: 'none', fontSize: '12px' }}>

@@ -1,0 +1,42 @@
+{
+  "nuclear": [
+    {
+      "value": "$134K",
+      "label": "US median annual wage, nuclear engineers (BLS OEWS, May 2025)"
+    },
+    {
+      "value": "$123K",
+      "label": "US median annual wage, nuclear power reactor operators (BLS OEWS, May 2025)"
+    }
+  ],
+  "gridtech": [
+    {
+      "value": "$121K",
+      "label": "US median annual wage, electrical engineers (BLS OEWS, May 2025)"
+    },
+    {
+      "value": "$95K",
+      "label": "US median annual wage, electrical power-line installers and repairers (BLS OEWS, May 2025)"
+    }
+  ],
+  "datacenter": [
+    {
+      "value": "$134K",
+      "label": "US median annual wage, computer network architects (BLS OEWS, May 2025)"
+    },
+    {
+      "value": "$61K",
+      "label": "US median annual wage, heating, air conditioning, and refrigeration mechanics and installers (BLS OEWS, May 2025)"
+    }
+  ],
+  "robot": [
+    {
+      "value": "$162K",
+      "label": "US median annual wage, computer hardware engineers (BLS OEWS, May 2025)"
+    },
+    {
+      "value": "$136K",
+      "label": "US median annual wage, software developers (BLS OEWS, May 2025)"
+    }
+  ]
+}
